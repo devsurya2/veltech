@@ -1,0 +1,25 @@
+<!doctype html><html lang="en" ng-app="tour"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vel Tech — Virtual Campus Tour</title>
+<link rel="stylesheet" href="style.css">
+<body ng-controller="Guide" ng-cloak>
+<svg style="display:none"><symbol id="map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol><symbol id="pin" viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.8"/></symbol></svg>
+<main><div id="world"></div><div id="shade"></div>
+<section id="intro"><div class="portrait"></div><article>
+<small><svg><use href="#pin"/></svg> Chennai, India</small>
+<h1>Vel Tech<br><em>Campus Tour</em></h1>
+<p><strong>Vel Tech Rangarajan Dr. Sagunthala R&amp;D Institute of Science and Technology is a private deemed-to-be-university in Avadi, Chennai, Tamil Nadu, established in 1997. It holds NAAC A++ accreditation, UGC Category-I deemed university recognition, and an 87th rank in NIRF 2026 Engineering</strong></p>
+<button class="gold" ng-click="go(1)"><svg viewBox="0 0 24 24"><path d="M12 1 22 7v11l-10 5-10-5V7zM2 7l10 6 10-6M12 13v10"/></svg>Enter campus</button>
+</article></section><canvas id="scatter" hidden></canvas>
+<header><button class="brand" ng-click="go(0)"><img src="logo.png" alt="Vel Tech"></button>
+<button class="glass" ng-click="show('route')"><svg><use href="#map"/></svg>Campus map</button>
+<button class="glass circle" aria-label="Menu" ng-click="show('menu')"><svg viewBox="0 0 24 24"><path d="M2 9h20M2 15h20"/></svg></button></header>
+<div class="stop" ng-show="i"><small>Stop 0{{i}} / 07</small><h2>{{names[i]}}</h2></div>
+<footer><div class="hint"><span class="mouse"></span>{{i===7?'Scroll up to return':'Scroll to explore'}}</div>
+<nav><span>0{{i+1}}</span><button ng-repeat="n in names" aria-label="{{n}}" title="{{n}}" ng-class="{active:i===$index}" ng-click="go($index)"></button><span>08</span></nav>
+</footer>
+</main>
+<dialog id="panel" data-lenis-prevent><button class="glass circle close" aria-label="Close" ng-click="close()">×</button>
+<div ng-if="mode==='route'"><small>Illustrative route</small><h2>Campus map</h2>
+<svg class="plan" viewBox="0 0 360 104"><path stroke-width="20" opacity=".24" d="M50 17h76m20 0h60m25 0h40M50 87h80m63 0h63m48-67v66"/><path stroke-dasharray="4 4" d="M12 52H70Q110 9 144 52L173 72L214 35L264 65L338 52"/><g ng-repeat="point in points" ng-attr-transform="translate({{point}})" ng-click="go($index)"><circle r="12" ng-attr-fill="{{i===$index ? gold : dark}}"/><text y="4" text-anchor="middle" stroke="none" ng-attr-fill="{{i===$index ? dark : gold}}">{{$index+1}}</text></g></svg><button class="row" ng-repeat="n in names" ng-class="{here:i===$index}" ng-click="go($index)">0{{$index+1}}　{{n}}</button></div>
+<div ng-if="mode==='menu'"><small>Vel Tech</small><h2>Explore</h2><button class="row" ng-click="go(0)">Welcome</button><button class="row" ng-click="show('route')">Campus map</button><a class="row" href="https://www.veltech.edu.in/" target="_blank">University website</a><a class="row" href="https://www.youtube.com/watch?v=LsCaMlxKzD8&t=54s" target="_blank">Watch campus video</a><p>Scroll through the 3D model or drag to shift the particle view. The route and buildings are approximate.</p></div>
+</dialog>
+<script src="angular.min.js"></script><script src="anime.min.js"></script><script src="lenis.min.js"></script><script src="guide.js"></script></body></html>
